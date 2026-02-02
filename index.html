@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Warehouse Digital Twin</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <div class="visualizer">
+            <div class="header">
+                <span id="coord-helper">Hover over grid to find coordinates</span>
+            </div>
+            <div id="warehouse-grid"></div>
+        </div>
+
+        <div class="command-center">
+            <div class="panel">
+                <h3>📦 Stocking (Inbound)</h3>
+                <p class="hint">Click grid to build a shelf, or enter coords below.</p>
+                <input type="text" id="itemName" placeholder="Item Name (e.g. Laptop)">
+                <div class="coord-inputs">
+                    <input type="number" id="posX" placeholder="Row">
+                    <input type="number" id="posY" placeholder="Col">
+                </div>
+                <button onclick="executeStock()" class="btn stock-btn">Execute Stocking</button>
+            </div>
+
+            <div class="panel">
+                <h3>🚚 Retrieval (Outbound)</h3>
+                <p class="hint">Enter the SKU from the log below.</p>
+                <input type="text" id="skuInput" placeholder="Enter SKU (e.g. LAP-1234)">
+                <button onclick="executeFetch()" class="btn fetch-btn">Fetch Material</button>
+            </div>
+
+            <div class="panel inventory">
+                <h3>📋 Active Inventory</h3>
+                <div class="table-container">
+                    <table id="invTable">
+                        <thead>
+                            <tr><th>SKU</th><th>Name</th><th>Loc</th></tr>
+                        </thead>
+                        <tbody id="invBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="status-log">System Status: Ready</div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
